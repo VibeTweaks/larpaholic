@@ -1,0 +1,10 @@
+# Personal and generated files - never commit these
+/cache/
+/logs/
+/data/
+/mods/
+/game-dir.txt
+bin/pgo-data/
+*.bak
+*.native-backup
+*.log
