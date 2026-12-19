@@ -67,6 +67,8 @@ rem The i7-7700K's 8 logical CPUs: the title's own 5 recording threads and 6 Dir
 rem Six is above this PC's default of 4; more workers feed the road faster but share the 8 CPUs.
 set "LARP_SUBRENDER_WORKERS=5"
 set "LARP_DSTORAGE_WORKERS=6"
+rem Weather fix: dynamic weather and season progression instead of one stuck preset.
+set "LARP_WEATHER_FIX=1"
 set "LARP_WARM_DRAWN_ONLY=1"
 
 echo Starting Larp (Series S, PlayStation DualSense/DS4)...
@@ -78,7 +80,7 @@ echo In-game:  F10 = Settings, F9 = Overlay, F7 = 1st-Person, Alt+Enter = Fullsc
 echo.
 
 pushd "%LARP_ROOT%"
-powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$w = Start-Job -ScriptBlock { param($n) for($i = 0; $i -lt 900; $i++){ $p = Get-Process -Name $n -ErrorAction SilentlyContinue; if($p){ try { $p.PriorityClass = 'High' } catch {}; break }; Start-Sleep -Milliseconds 100 }; while($true){ $f = Get-Process -Name FxSound -ErrorAction SilentlyContinue; if($f){ try { $f.ProcessorAffinity = 192 } catch {} }; Start-Sleep -Seconds 5 } } -ArgumentList 'larp-drawn-only'; $log = Join-Path (Join-Path $env:LARP_ROOT 'logs') ('larp-seriess-ps-{0:yyyyMMdd-HHmmss}.log' -f (Get-Date)); Write-Host ('Log: ' + $log); & (Join-Path $env:LARP_ROOT 'bin\larp-drawn-only.exe') run $env:LARP_GAME_EXE --console series-s --execute 2>&1 | Tee-Object -LiteralPath $log; Stop-Job $w -ErrorAction SilentlyContinue; Remove-Job $w -Force -ErrorAction SilentlyContinue; exit $LASTEXITCODE"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$w = Start-Job -ScriptBlock { param($n) for($i = 0; $i -lt 900; $i++){ $p = Get-Process -Name $n -ErrorAction SilentlyContinue; if($p){ try { $p.PriorityClass = 'High' } catch {}; break }; Start-Sleep -Milliseconds 100 }; while($true){ $f = Get-Process -Name FxSound -ErrorAction SilentlyContinue; if($f){ try { $f.ProcessorAffinity = 192 } catch {} }; Start-Sleep -Seconds 5 } } -ArgumentList 'larp'; $log = Join-Path (Join-Path $env:LARP_ROOT 'logs') ('larp-seriess-ps-{0:yyyyMMdd-HHmmss}.log' -f (Get-Date)); Write-Host ('Log: ' + $log); & (Join-Path $env:LARP_ROOT 'bin\larp.exe') run $env:LARP_GAME_EXE --console series-s --execute 2>&1 | Tee-Object -LiteralPath $log; Stop-Job $w -ErrorAction SilentlyContinue; Remove-Job $w -Force -ErrorAction SilentlyContinue; exit $LASTEXITCODE"
 set "RC=%ERRORLEVEL%"
 popd
 if not "%RC%"=="0" pause

@@ -1,14 +1,15 @@
-LARP - perf-stack build (Windows NVIDIA, Intel/AMD x86-64-v3)
+LARP - perf-stack build (Windows NVIDIA, Intel/AMD x86-64-v3) + weather fix
 Branch: local/perf-stack
 Commit: dfe8e2d8c4cb5620d28763599bd01c700600489e
-Built: 2026-12-12
+Built: 2026-12-12; weather fix backported and built 2026-12-18
 Profile: release + target-cpu=x86-64-v3 (AVX2, BMI2, FMA)
 Runs on: every Intel CPU from Haswell (2013) and every AMD CPU from Excavator (2015); tested on Intel i7-7700K (Kaby Lake) / NVIDIA RTX 5060 8 GB
 Shader Cache Impact vs main: pipelines recompiled once (blob names carry the GENERATION tag; shader-replace set changed by the reverted #3765)
-larp.exe SHA-256: cbc1dcd066cca4b676be4305cd3b7e50009a01198b4cb11447f370221c4c7d3e
-larp.release.exe SHA-256: cbc1dcd066cca4b676be4305cd3b7e50009a01198b4cb11447f370221c4c7d3e
-larp-drawn-only.exe SHA-256: cbc1dcd066cca4b676be4305cd3b7e50009a01198b4cb11447f370221c4c7d3e
-larp-diag.exe SHA-256: bec9c79d21f811ddd4f9c8c381cb04b3dc6a1615a55410c883c1f772b750c76e (diagnostics build: LARP_CARD_TIMES, debug logs, stack dumps)
+larp.exe SHA-256: 535e2f1973f5f95278e07c75b75986e57fd4d2212ae66680855b84499329bd40
+larp.release.exe SHA-256: 535e2f1973f5f95278e07c75b75986e57fd4d2212ae66680855b84499329bd40 (identical copy of larp.exe)
+larp-drawn-only.exe SHA-256: 535e2f1973f5f95278e07c75b75986e57fd4d2212ae66680855b84499329bd40 (identical copy of larp.exe; the drawn-only launcher runs larp.exe)
+larp-diag.exe SHA-256: bec9c79d21f811ddd4f9c8c381cb04b3dc6a1615a55410c883c1f772b750c76e (diagnostics build: LARP_CARD_TIMES, debug logs, stack dumps; no weather fix)
+Weather fix: apps/larp/src/weather.rs (from sov87/larp-weather-fix) backported onto dfe8e2d8 and built for x86-64-v3. All play launchers set LARP_WEATHER_FIX=1; set LARP_WEATHER_FIX=0 to turn it off.
 Included: bin\ (exes, runtime DLLs, D3D12\, dlss\, fsr\, shader-replace\), launchers, controls.ini, README.md.
 Not included: game files, saves, settings, logs, and cache\ (compiled pipelines / PSO files). The build creates a fresh cache on first start; the first start compiles pipelines and is slow.
 Contains: no game files. Point the launcher at your own copy's game_scarlett_master.exe.

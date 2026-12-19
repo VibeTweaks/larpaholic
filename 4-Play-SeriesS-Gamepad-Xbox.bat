@@ -66,6 +66,8 @@ rem The i7-7700K's 8 logical CPUs: the title's own 5 recording threads and 6 Dir
 rem Six is above this PC's default of 4; more workers feed the road faster but share the 8 CPUs.
 set "LARP_SUBRENDER_WORKERS=5"
 set "LARP_DSTORAGE_WORKERS=6"
+rem Weather fix: dynamic weather and season progression instead of one stuck preset.
+set "LARP_WEATHER_FIX=1"
 
 echo Starting Larp (Series S, Xbox Gamepad)...
 echo Game:     %LARP_GAME_DIR%

@@ -1,6 +1,6 @@
-# Larpaholic - Windows perf-stack build (Intel / AMD x86-64-v3)
+# Larpaholic - Windows perf-stack build (Intel / AMD x86-64-v3) + weather fix
 
-Full Windows build of `larp` (branch `local/perf-stack`, commit `dfe8e2d8`) with the play launchers.
+Full Windows build of `larp` (branch `local/perf-stack`, commit `dfe8e2d8`) with the play launchers and the weather fix.
 
 ## In this repo
 
@@ -11,6 +11,13 @@ Full Windows build of `larp` (branch `local/perf-stack`, commit `dfe8e2d8`) with
 
 - Game files, saves, settings, logs
 - `cache\` - compiled pipelines, PSO files, shaders and images. The build creates this folder and fills it on first start. The first start takes longer because pipelines compile fresh.
+
+
+## Weather fix
+
+The stock title keeps weather on one preset and holds the season on the first chapter's winter. This build includes the weather fix (`apps/larp/src/weather.rs`, from `sov87/larp-weather-fix`, backported onto `dfe8e2d8`). All play launchers set `LARP_WEATHER_FIX=1`; set `LARP_WEATHER_FIX=0` to turn it off.
+
+Weather changes within 1-2 in-game days (about 48 real minutes per in-game day). Early winter stays mostly clear by design.
 
 ## Quick start
 
